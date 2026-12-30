@@ -1,0 +1,313 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[a4paper,top=26mm,bottom=26mm,left=28mm,right=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks,colorlinks=true]{hyperref}
+
+\definecolor{ink}{HTML}{1B2A4A}
+\definecolor{sea}{HTML}{1E5B70}
+\hypersetup{
+  linkcolor=ink,
+  citecolor=sea,
+  urlcolor=sea,
+  pdftitle={Unbounded Minimum Degree in Regular 2-Solid Minimally Tough Graphs},
+  pdfauthor={Alexander J. D. Russell},
+  pdfsubject={MSC 2020: 05C42, 05C35, 05C07},
+  pdfkeywords={toughness, minimally tough graphs, Kneser graph, minimum degree, 2-solid graphs}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title[Unbounded Minimum Degree in Minimally Tough Graphs]{Unbounded Minimum Degree in Regular 2-Solid\\Minimally Tough Graphs}
+
+\author{Alexander J. D. Russell}
+\thanks{ORCID: \href{https://orcid.org/0009-0005-1759-4460}{0009-0005-1759-4460}.}
+
+\date{30 December 2026}
+
+\subjclass[2020]{05C42, 05C35, 05C07}
+\keywords{Toughness, minimally tough graphs, minimum degree, Kneser graph complement, 2-solid graphs, Kriesell's conjecture}
+
+\begin{document}
+
+\begin{abstract}
+Hasanvand (2025) conjectured that there is no fixed constant $c > 0$ such that every minimally $t$-tough graph $G$ satisfies $\delta(G) \le \lceil ct \rceil$, asking in particular whether the ratio $\delta(G)/\tau(G)$ can be made arbitrarily large even among $2$-solid graphs. We settle this conjecture in the affirmative with an elementary, self-contained infinite family. For every integer $k \ge 2$, let $N = k(k+1)-1$, let $H_k = \overline{\mathrm{KG}(N,k)}$ be the intersection graph on the $k$-element subsets of $\{1,\dots,N\}$, and let $G_k = H_k[I_2]$ be its $2$-solid doubling. Both $H_k$ and $G_k$ are connected, noncomplete, regular, vertex-transitive, and minimally tough. Setting $n = \binom{N}{k}$, $B = \binom{2k-1}{k}$, and $d = n - 1 - \binom{N-k}{k}$, we prove the exact formulas $\tau(H_k) = (n - B - k + 1)/k$ and $\tau(G_k) = (n - k)/k$, as well as $\tau(G_k - e) = \tau(G_k) - 1/(2k)$ for every edge $e \in E(G_k)$. Both toughness values exceed $1$ and diverge to $+\infty$, while $\delta(H_k)/\tau(H_k) > k/2$ and $\delta(G_k)/\tau(G_k) > k$. Consequently, for every real $C > 0$, choosing $k > C + 1$ gives $\delta(G_k) > \lceil C\tau(G_k)\rceil$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $G = (V, E)$ be a finite simple graph, and let $c(H)$ denote the number of connected components of a graph $H$. Introduced by Chv\'atal~\cite{Chvatal1973}, the \emph{toughness} of a noncomplete graph $G$ is
+\[
+  \tau(G) = \min\left\{\frac{|S|}{c(G - S)} : S \subseteq V(G),\; c(G - S) \ge 2\right\}.
+\]
+A graph $G$ is \emph{minimally $t$-tough} (for a real number $t > 0$) if $\tau(G) = t$ and $\tau(G - e) < t$ for every edge $e \in E(G)$. Notice that $\tau(G) > 0$ implies that $G$ is connected (otherwise $S = \emptyset$ yields ratio $0$). Given a simple base graph $H$, its \emph{$2$-solid doubling} $H[I_2]$ is the lexicographic product obtained by replacing each vertex $v \in V(H)$ with two nonadjacent copies $v^{(1)}, v^{(2)}$ and each edge $uv \in E(H)$ with all four edges $\{u^{(a)} v^{(b)} : a, b \in \{1, 2\}\}$.
+
+Kriesell (2003) conjectured that every minimally $1$-tough graph contains a vertex of degree $2$; Luo and Wu~\cite{LuoWu2026} recently constructed minimally $1$-tough graphs of minimum degree $3$ (for every prime $q > 10^{36}$), refuting Kriesell's conjecture. Katona and Varga~\cite{KatonaVarga2018} proposed the generalized conjecture that every minimally $t$-tough graph satisfies $\delta(G) = \lceil 2t \rceil$. Zheng and Sun~\cite{ZhengSun2024} disproved the generalized conjecture using $4$-regular minimally $t$-tough graphs with $t$ approaching $1$ (so $\delta(G)/t \to 4$), and Cheng, Li, and Liu~\cite{ChengLiLiu2024} constructed odd-order $4$-regular and $6$-regular counterexamples. Subsequently, Hasanvand~\cite{Hasanvand2025} disproved a renewed non-regular version by constructing infinite families of minimally $t$-tough non-regular claw-free graphs with $\delta(G)$ close to $3t$, and proposed Conjecture~4.1 of~\cite{Hasanvand2025}: for every real $c > 0$, there exists a minimally $t$-tough (possibly $2$-solid) graph $G$ with $\delta(G)/t \ge c$, so no fixed constant $c$ forces $\delta(G) \le \lceil ct \rceil$.
+
+In this note we prove Hasanvand's conjecture in full with a remarkably short, completely elementary construction. For every integer $k \ge 2$, define
+\begin{equation}\label{eq:params}
+  N = k(k+1) - 1, \qquad
+  n = \binom{N}{k}, \qquad
+  B = \binom{2k-1}{k}, \qquad
+  d = n - 1 - \binom{N-k}{k}.
+\end{equation}
+Let $H_k$ be the graph whose vertex set is $\binom{[N]}{k}$, the family of all $k$-element subsets of $[N] = \{1,\dots,N\}$, with distinct $A, A' \in \binom{[N]}{k}$ adjacent if and only if $A \cap A' \neq \emptyset$ (so $H_k = \overline{\mathrm{KG}(N,k)}$, the complement of the Kneser graph). Let $G_k = H_k[I_2]$ be its $2$-solid doubling, where two copies $A^{(a)}$ and $A'^{(b)}$ ($a, b \in \{1, 2\}$) are adjacent if and only if $A \neq A'$ and $A \cap A' \neq \emptyset$. For $k = 2$, $H_2 \cong L(K_5)$ has $10$ vertices and degree $6$, while $G_2$ has $20$ vertices and degree $12$.
+
+\begin{theorem}\label{thm:main}
+For every integer $k \ge 2$, both $H_k$ and $G_k$ are finite, simple, connected, noncomplete, regular, vertex-transitive, and minimally tough, with exact parameters:
+\begin{enumerate}
+  \item $H_k$ has order $n$, degree and vertex connectivity $\delta(H_k) = \kappa(H_k) = d$, toughness
+  \[
+    t = \tau(H_k) = \frac{n - B - k + 1}{k} > 1,
+  \]
+  and ratio $\delta(H_k)/\tau(H_k) > k/2$.
+  \item $G_k$ has order $2n$, degree and vertex connectivity $\delta(G_k) = \kappa(G_k) = 2d$, toughness
+  \[
+    T = \tau(G_k) = \frac{n - k}{k} > 1,
+  \]
+  exact deleted toughness $\tau(G_k - e) = T - \frac{1}{2k}$ for every edge $e \in E(G_k)$, and ratio $\delta(G_k)/\tau(G_k) > k$.
+\end{enumerate}
+In particular, for every real constant $C > 0$, choosing an integer $k \ge 2$ with $k > C + 1$ yields a connected, regular, vertex-transitive, $2$-solid minimally $T$-tough graph $G_k$ with $T > 1$ and $\delta(G_k) > \lceil CT \rceil$.
+\end{theorem}
+
+The choice $N = k(k+1) - 1$ sits exactly one point short of supporting $k+1$ pairwise disjoint $k$-subsets. Consequently, any intersecting pair $A, A'$ leaves enough unused points to pack $k - 1$ pairwise disjoint $k$-subsets outside $A \cup A'$, uniformly turning every edge into a bridge of an optimal or sub-optimal cut.
+
+Notice that both $H_k$ and $G_k$ have toughness diverging to $+\infty$ and contain induced claws for all $k \ge 3$ (take three pairwise disjoint $k$-subsets and a fourth $k$-subset meeting each of them). Hence Theorem~\ref{thm:main} does not settle the fixed-toughness variant of Hasanvand's question (Problem~4.2 of~\cite{Hasanvand2025}).
+
+\section{Base Cut Sizes and Elementary Estimates}\label{sec:base}
+
+First observe that for any ground set $U$ with $|U| \ge k$, the intersection graph $H(U)$ on $\binom{U}{k}$ is connected. If $|U| = k$, then $H(U) \cong K_1$. Otherwise, given distinct disjoint $A, A' \in \binom{U}{k}$, we have $|U| \ge 2k$, so choosing $x \in A$, $y \in A'$, and $k - 2$ points from $U \setminus \{x, y\}$ (available since $|U| - 2 \ge 2k - 2 \ge k - 2$) produces a $k$-subset in $U$ adjacent to both $A$ and $A'$. In particular, $H_k = H([N])$ is connected.
+
+For each $A \in \binom{[N]}{k}$, the number of $k$-subsets disjoint from $A$ is $\binom{N-k}{k} \ge 1$ (since $N - k = k^2 - 1 \ge k$ for $k \ge 2$). Thus $H_k$ is $d$-regular and noncomplete, and $G_k$ is $2d$-regular and noncomplete. Moreover, for every $k \ge 2$ and $0 \le i \le k - 1$, we have $N - i \le N < k(k+1)$, and the binomial theorem gives $(1 + 1/k)^k = 1 + k(1/k) + \binom{k}{2}k^{-2} + \dots > 2$. Hence
+\begin{equation}\label{eq:deg-est}
+  \frac{\binom{N-k}{k}}{n}
+  = \prod_{i=0}^{k-1} \left(1 - \frac{k}{N - i}\right)
+  < \left(\frac{k}{k+1}\right)^k
+  = \left(1 + \frac{1}{k}\right)^{-k}
+  < \frac{1}{2},
+\end{equation}
+which yields $d = n - 1 - \binom{N-k}{k} > n/2 - 1$. Since $n \ge N \ge 5$, we have $d \ge 2 > 0$. Every edge $AA'$ of $H_k$ lifts to a $K_{2,2}$ in $G_k$, so every vertex $A^{(a)}$ has a neighbor in $G_k$ connecting it to its twin $A^{(3-a)}$, and every walk in $H_k$ lifts to $G_k$; therefore $G_k$ is connected. Permutations of $[N]$ act transitively on $V(H_k)$, and combining them with independent swaps of each twin pair $\{A^{(1)}, A^{(2)}\}$ acts transitively on $V(G_k)$.
+
+\begin{lemma}\label{lem:Dc}
+Let $k \ge 2$ and let $X \subseteq V(H_k)$ be nonempty. If $H_k[X]$ has $c$ connected components, then $1 \le c \le k$ and
+\[
+  n - |X| \ge D(c) := n - \binom{N - (c-1)k}{k} - c + 1.
+\]
+Moreover, equality is attained for every integer $1 \le c \le k$, no deletion set leaves more than $k$ components in $H_k$, and $D$ is strictly increasing and concave on $\{1,\dots,k\}$. In particular, $\kappa(H_k) = D(2) = d$ and $D(k) = n - B - k + 1$.
+\end{lemma}
+
+\begin{proof}
+Let $K_1, \dots, K_c$ be the components of $H_k[X]$, and define the support $U_i = \bigcup_{A \in K_i} A \subseteq [N]$. Distinct supports are pairwise disjoint, since any common point would create an edge between $K_i$ and $K_j$. Each $U_i$ contains at least one $k$-subset, so $s_i = |U_i| \ge k$. Since $\sum_{i=1}^c s_i \le N = k(k+1) - 1$, it follows that $c \le \lfloor N/k \rfloor = k$.
+
+Clearly $|X| \le \sum_{i=1}^c \binom{s_i}{k}$. Assigning any unused points of $[N]$ to a largest part can only increase the sum, because $\binom{s+1}{k} > \binom{s}{k}$ for $s \ge k - 1$. Whenever two parts satisfy $x \ge y > k$, replacing $(x, y)$ by $(x+1, y-1)$ changes the sum by
+\[
+  \left(\binom{x+1}{k} - \binom{x}{k}\right) - \left(\binom{y}{k} - \binom{y-1}{k}\right)
+  = \binom{x}{k-1} - \binom{y-1}{k-1} \ge 0,
+\]
+as $x \ge y > y - 1 \ge k > k - 1 \ge 1$. Repeating this transfer concentrates all excess points into a single part, yielding $|X| \le \binom{N-(c-1)k}{k} + (c - 1)$ and thus $n - |X| \ge D(c)$.
+
+For any $1 \le c \le k$, partitioning $[N]$ into $c - 1$ parts of size $k$ and one part of size $N - (c-1)k \ge 2k - 1 \ge k$ and retaining all $k$-subsets contained in a single part yields exactly $c$ connected components (since each $H(U_i)$ is connected) and attains $|V(H_k) \setminus X| = D(c)$.
+
+Finally, for $1 \le c \le k - 1$, write $m = N - (c-1)k$. By Pascal's identity,
+\[
+  D(c+1) - D(c)
+  = \binom{m}{k} - \binom{m-k}{k} - 1
+  = \sum_{j=m-k}^{m-1} \binom{j}{k-1} - 1.
+\]
+Here $m - k = N - ck \ge 2k - 1 \ge k$, so every summand satisfies $\binom{j}{k-1} \ge \binom{2k-1}{k-1} \ge \binom{3}{1} = 3$; with $k \ge 2$ summands, $D(c+1) - D(c) \ge 5 > 0$. As $c$ increases by $1$, $m$ drops by $k$, shifting the summation window strictly left onto strictly smaller terms. Thus $D(c+1) - D(c)$ is strictly positive and strictly decreasing on $\{1, \dots, k-1\}$, so $D$ is strictly increasing (hence $\kappa(H_k) = \min_{2 \le c \le k} D(c) = D(2) = d$) and concave on $\{1, \dots, k\}$.
+\end{proof}
+
+\begin{lemma}\label{lem:bounds}
+For every integer $k \ge 2$, setting $T = (n - k)/k$, we have
+\begin{equation}\label{eq:key-D}
+  D(c) \ge cT \quad (2 \le c \le k - 1), \qquad
+  D(k) \ge \left(k - \tfrac{1}{2}\right) T.
+\end{equation}
+Moreover, for every $k \ge 3$, we have $n \ge 2kB$.
+\end{lemma}
+
+\begin{proof}
+For $k = 2$, we have $N = 5$, $n = 10$, $B = 3$, $d = D(2) = 6$, and $T = 4$; the first range is empty and $(2 - \tfrac{1}{2})T = 6 = D(2)$. For $k = 3$, we have $N = 11$, $n = 165$, $B = 10$, $\binom{8}{3} = 56$, $d = 108$, $D(3) = 153$, and $T = 54$; here $D(2) = 108 = 2T$ and $(3 - \tfrac{1}{2})T = 135 \le 153 = D(3)$.
+
+Now let $k \ge 4$ for the first inequality of~\eqref{eq:key-D}. At $c = 2$, \eqref{eq:deg-est} gives
+\[
+  D(2) = d > \frac{n}{2} - 1 \ge \frac{2n}{k} - 2 = 2T.
+\]
+At $c = k - 1$, observe that $N = k^2 + k - 1 \ge \frac{3}{2}(3k - 1)$ since $2k^2 - 7k + 1 = k(2k - 7) + 1 \ge 5 > 0$. Because $N > 3k - 1 > 0$, we have $\frac{N - i}{3k - 1 - i} \ge \frac{N}{3k - 1} \ge \frac{3}{2}$ for every $0 \le i \le k - 1$, so
+\[
+  \frac{n}{\binom{3k-1}{k}} = \prod_{i=0}^{k-1} \frac{N - i}{3k - 1 - i} \ge \left(\frac{3}{2}\right)^k \ge k,
+\]
+where $(3/2)^k \ge k$ holds at $k = 4$ ($81/16 > 4$) and by induction since $\frac{3}{2}k \ge k + 1$ for $k \ge 2$. Therefore $\binom{3k-1}{k} \le n/k$, and
+\[
+  D(k-1) = n - \binom{3k-1}{k} - k + 2
+  \ge (k - 1)\left(\frac{n}{k} - 1\right) + 1 > (k - 1)T.
+\]
+By concavity of $D$ (Lemma~\ref{lem:Dc}), $D(c) \ge cT$ holds for every integer $2 \le c \le k - 1$.
+
+Finally, for every $k \ge 3$, we have $N = k^2 + k - 1 \ge 2(2k - 1)$ since $k^2 - 3k + 1 = k(k - 3) + 1 \ge 1 > 0$. Thus $\frac{N - i}{2k - 1 - i} \ge \frac{N}{2k - 1} \ge 2$ for every $0 \le i \le k - 1$, giving
+\begin{equation}\label{eq:nB}
+  \frac{n}{B} = \prod_{i=0}^{k-1} \frac{N - i}{2k - 1 - i} \ge 2^k \ge 2k,
+\end{equation}
+as $2^k \ge 2k$ holds at $k = 3$ ($8 \ge 6$) and by induction since $4k \ge 2(k + 1)$ for $k \ge 1$. Consequently $B - 1 \le \frac{n}{2k} - 1 < \frac{n}{2k} - \frac{1}{2} = \frac{T}{2}$, so $D(k) = n - B - k + 1 = kT - (B - 1) > (k - \tfrac{1}{2})T$.
+\end{proof}
+
+\section{Exact Toughness and Connectivity}\label{sec:tough}
+
+\begin{proposition}\label{prop:tough}
+For every integer $k \ge 2$, $\tau(H_k) = t = (n - B - k + 1)/k$, $\tau(G_k) = T = (n - k)/k$, and $\kappa(G_k) = 2d$.
+\end{proposition}
+
+\begin{proof}
+For $H_k$, Lemma~\ref{lem:Dc} limits the component count after any deletion to $2 \le c \le k$ and lower-bounds the deletion size by $D(c)$. For $2 \le c \le k - 1$, Lemma~\ref{lem:bounds} gives $D(c)/c \ge T > T - (B - 1)/k = t$ (since $B \ge 3$). For $c = k$, we have $D(k)/k = t$, attained by the equality profile in Lemma~\ref{lem:Dc}. Hence $\tau(H_k) = t$.
+
+For $G_k$, let $S \subseteq V(G_k)$ be any deletion set with $X \subseteq V(H_k)$ nonempty (so $p = c(G_k - S) \ge 1$). Let $X$ be the set of base vertices retaining at least one copy in $G_k - S$, let $c = c(H_k[X])$, and let $q$ be the number of components of $H_k[X]$ of size at least $2$. Clearly $1 \le c \le k$. Every component of $H_k[X]$ with at least two vertices lifts to a single connected component of $G_k - S$ (any edge $AA'$ in $H_k[X]$ lifts to a nonempty complete bipartite graph between the surviving copies of $A$ and $A'$, so walks in $H_k[X]$ lift to connect all surviving copies over the component). Each of the $c - q$ singleton components contributes at most $2$ components to $G_k - S$. Since every base vertex outside $X$ loses both copies to $S$, Lemma~\ref{lem:Dc} gives
+\begin{equation}\label{eq:lift}
+  p \le q + 2(c - q) = 2c - q, \qquad
+  |S| \ge 2(n - |X|) \ge 2D(c).
+\end{equation}
+Now suppose $p \ge 2$. If $q = 0$, then every component of $H_k[X]$ is a singleton, so $|X| = c \le k$ and $p \le 2c$; therefore $|S|/p \ge 2(n - c)/(2c) = (n - c)/c \ge (n - k)/k = T$. If $q \ge 1$, then $c \ge 2$ (otherwise $p \le 2 - 1 = 1$, a contradiction), so~\eqref{eq:key-D} and~\eqref{eq:lift} yield $|S| \ge 2D(c) \ge (2c - 1)T \ge (2c - q)T \ge pT$. Thus $\tau(G_k) \ge T$.
+
+For equality, since $k^2 < k(k+1) - 1 = N$, we may pick $k$ pairwise disjoint $k$-subsets of $[N]$. Retaining both copies of these $k$ blocks yields $2k$ isolated vertices at cost $2(n - k)$, attaining ratio $2(n - k)/(2k) = T$. Thus $\tau(G_k) = T$.
+
+Finally, for any separating set $S$ of $G_k$, if $c \ge 2$ then~\eqref{eq:lift} gives $|S| \ge 2D(2) = 2d$; if $c = 1$ then $p \ge 2$ forces $q = 0$ and $|X| = 1$, so $|S| \ge 2(n - 1) > 2d$ (as $d < n - 1$). Lifting the cut attaining $D(2)$ in $H_k$ disconnects $G_k$ at cost $2d$, so $\kappa(G_k) = 2d$.
+\end{proof}
+
+\section{Minimal Toughness and Completion of Proof}\label{sec:min}
+
+\begin{proposition}\label{prop:crit}
+For every integer $k \ge 2$, both $H_k$ and $G_k$ are minimally tough. Moreover, for every edge $e \in E(G_k)$, we have $\tau(G_k - e) = T - \frac{1}{2k}$.
+\end{proposition}
+
+\begin{proof}
+Let $e$ be any edge of $H_k$ or $G_k$, projecting to an edge $AA'$ of $H_k$, so $A$ and $A'$ are distinct intersecting $k$-subsets of $[N]$. Writing $s = |A \cap A'| \ge 1$, we have
+\[
+  |[N] \setminus (A \cup A')| = k^2 + k - 1 - (2k - s) = k(k - 1) + s - 1 \ge k(k - 1).
+\]
+Pick $k - 1$ pairwise disjoint $k$-subsets $L_1, \dots, L_{k-1} \subseteq [N] \setminus (A \cup A')$.
+
+In $H_k - AA'$, deleting all vertices outside $\{A, A', L_1, \dots, L_{k-1}\}$ removes $n - k - 1$ vertices and leaves $k + 1$ isolated vertices (as $AA'$ was the unique edge among them). Therefore $\tau(H_k - AA') \le (n - k - 1)/(k + 1)$, and
+\[
+  t - \frac{n - k - 1}{k + 1}
+  = \frac{(k + 1)(n - B - k + 1) - k(n - k - 1)}{k(k + 1)}
+  = \frac{n - (k + 1)(B - 1)}{k(k + 1)} > 0,
+\]
+using $n - 3(B - 1) = 10 - 6 = 4 > 0$ for $k = 2$, and $n \ge 2kB > (k + 1)(B - 1)$ from~\eqref{eq:nB} for $k \ge 3$. Thus $H_k$ is minimally $t$-tough.
+
+In $G_k - e$, write $e = uv$ with $u$ a copy of $A$ and $v$ a copy of $A'$, and let $v'$ be the other copy of $A'$. Define $S_e \subseteq V(G_k)$ by retaining only $\{u, v, v'\}$ together with both copies of each $L_i$ ($1 \le i \le k - 1$), so $|S_e| = 2n - (2k + 1)$. In $G_k - S_e$, the $2(k - 1)$ copies of the $L_i$ are isolated and $\{u, v, v'\}$ induces the path $v - u - v'$. Deleting $e = uv$ isolates $v$, leaving exactly $2k$ components. Hence
+\[
+  \tau(G_k - e) \le \frac{2n - 2k - 1}{2k} = T - \frac{1}{2k} < T,
+\]
+so $G_k$ is minimally $T$-tough.
+
+To establish the reverse inequality for $\tau(G_k - e)$, suppose $S \subseteq V(G_k)$ yields $p' = c(G_k - e - S) \ge 2$ with $|S|/p' < T$. Then $e$ survives in $G_k - S$ and is a bridge there (otherwise $c(G_k - S) = p'$, contradicting $\tau(G_k) = T$). Let $X, c, q, p$ be as in Proposition~\ref{prop:tough} for $G_k - S$. Since $e$ connects distinct base vertices in $G_k - S$, we have $q \ge 1$ and $p' = p + 1 \le 2c - q + 1 \le 2c$.
+\begin{itemize}
+  \item If $c = 1$, then $p' = 2$. When $|V(G_k - S)| \ge 3$, at least one side of the bridge $e$ in $G_k - e - S$ has size at least $2$; removing its endpoint of $e$ disconnects $G_k - S$, so $|S| + 1 \ge \kappa(G_k) = 2d$, i.e.\ $|S| \ge 2d - 1$. When $|V(G_k - S)| = 2$, we likewise have $|S| = 2n - 2 \ge 2d - 1$. However $2d - 1 \ge 2T$ (at $k = 2$, $11 \ge 8$; at $k \ge 3$, $2d - 1 = 2D(2) - 1 \ge 4T - 1 > 2T$ since $T = n/k - 1 \ge N/k - 1 = k - 1/k > 1$), contradicting $|S| < 2T$.
+  \item If $2 \le c \le k - 1$, then~\eqref{eq:key-D} and~\eqref{eq:lift} yield $|S| \ge 2D(c) \ge 2cT \ge p'T$, a contradiction.
+  \item Hence $c = k$. Then~\eqref{eq:key-D} and~\eqref{eq:lift} yield $p'T > |S| \ge 2D(k) \ge (2k - 1)T$, forcing $p' \ge 2k$. Combined with $p' \le 2k - q + 1$ and $q \ge 1$, this forces $q = 1$ and $p' = 2k$. The unique nonsingleton component $K$ of $H_k[X]$ has support size at most $N - (k - 1)k = 2k - 1$ (because the other $k - 1$ singleton components consume at least $(k - 1)k$ points disjoint from it). Since any two $k$-subsets of a $(2k - 1)$-set intersect, $H_k[K]$ is a clique. If $|K| \ge 3$, any surviving vertex over a third block in $K$ forms a triangle with $e$ in $G_k - S$; if $|K| = 2$ and all four copies over $A, A'$ survive, they induce a $4$-cycle containing $e$ in $G_k - S$. Both contradict $e$ being a bridge. Thus $K$ contributes at most $3$ surviving vertices and the $k - 1$ singleton blocks contribute at most $2(k - 1)$, giving $|S| \ge 2n - 2k - 1$ and $|S|/p' \ge (2n - 2k - 1)/(2k) = T - \frac{1}{2k}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+All structural assertions, exact toughness values, connectivities, and minimal toughness follow from Section~\ref{sec:base}, Lemma~\ref{lem:Dc}, Proposition~\ref{prop:tough}, and Proposition~\ref{prop:crit}.
+
+For $k = 2$, we have $t = 3 > 1$, $T = 4 > 1$, $\delta(H_2)/t = 6/3 = 2 > 1 = k/2$, and $\delta(G_2)/T = 12/4 = 3 > 2 = k$. For $k \ge 3$, \eqref{eq:nB} yields $n \ge 2kB \ge 6k$, so $T = n/k - 1 \ge 5 > 1$, and $B - 1 < T/2$ gives $t = T - (B - 1)/k > T/2 > 1$. For every $k \ge 2$, using $2d > n - 2$ from~\eqref{eq:deg-est},
+\[
+  \frac{\delta(G_k)}{T} = \frac{2kd}{n - k} > \frac{k(n - 2)}{n - k} \ge k,
+\]
+and since $B \ge 3$ implies $n - B - k + 1 \le n - 4 < n - 2 < 2d$,
+\[
+  \frac{\delta(H_k)}{t} = \frac{kd}{n - B - k + 1} > \frac{k}{2}.
+\]
+Finally, given any real $C > 0$, choose an integer $k \ge 2$ with $k > C + 1$. Since $T > 1$, we obtain $\delta(G_k) > kT > (C + 1)T = CT + T > CT + 1 \ge \lceil CT \rceil$.
+\end{proof}
+
+\section{Computational Verification}\label{sec:verify}
+
+Although the proof of Theorem~\ref{thm:main} is entirely self-contained and requires no computer assistance, we provide an independent exact-arithmetic verification script (\texttt{verify/check.py}) covering small instances and all algebraic inequalities for $2 \le k \le 100$. Table~\ref{tab:small} summarizes the graph checks; both $H_2$ (all $2^{10}$ subsets) and $G_2$ (all $2^{20}$ subsets) were evaluated exhaustively, together with exact deleted toughness for every edge orbit.
+
+\begin{table}[ht]
+\centering
+\caption{Exact parameters for $H_k$ and $G_k$ ($k = 2, 3, 4$) verified by \texttt{verify/check.py}. For $H_3$ and $H_4$ the last column reports witness upper bounds on $\tau(H_k - e)$ rather than exact deleted toughness.}
+\label{tab:small}
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+Graph & $k$ & Order & $\delta$ & $\tau$ & $\delta/\tau$ & Profiles & $\tau(G-e)$ (exact or upper witness) \\
+\midrule
+$H_2$ & 2 & 10 & 6 & 3 & 2.000 & 6 & $7/3$ (exact, $2^{10}$ subsets) \\
+$G_2$ & 2 & 20 & 12 & 4 & 3.000 & 6 & $15/4$ (exact, $2^{20}$ subsets) \\
+$H_3$ & 3 & 165 & 108 & 51 & 2.118 & 25 & $\le 161/4$ (witness, overlaps $1,2$) \\
+$G_3$ & 3 & 330 & 216 & 54 & 4.000 & 25 & $323/6$ (exact by Theorem~\ref{thm:main}) \\
+$H_4$ & 4 & 3{,}876 & 2{,}510 & $1919/2$ & 2.616 & 96 & $\le 3871/5$ (witness, overlaps $1,2,3$) \\
+$G_4$ & 4 & 7{,}752 & 5{,}020 & 968 & 5.186 & 96 & $7743/8$ (exact by Theorem~\ref{thm:main}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All edge-orbit checks verify $c(G - e - S_e) = c(G - S_e) + 1$ and partition the full edge set (for instance, all $19{,}457{,}520$ edges of $G_4$). Every rational inequality in Sections~\ref{sec:base}--\ref{sec:min} passes over $\mathbb{Q}$ for all integers $2 \le k \le 100$. Negative controls $K_{3,3}$ ($\tau = \tau - e = 1$) and $C_5[I_3]$ ($\tau = \tau - e = 3/2$) confirm that the verifier rejects non-minimal graphs.
+
+\section{Formal Verification in Lean 4}\label{sec:lean}
+
+The complete proof of Theorem~\ref{thm:main} is formalized without external libraries (pure Lean~4 standard library, zero Mathlib dependency) under \texttt{lean/} in stock Lean~\texttt{v4.37.1} (\texttt{module} mode, $4{,}195$ lines across five files):
+\begin{itemize}\raggedright
+  \item \texttt{Hasanvand/Defs.lean} ($781$ lines),
+  \item \texttt{Hasanvand/Binom.lean} ($1{,}093$ lines),
+  \item \texttt{Hasanvand/Base.lean} ($1{,}025$ lines),
+  \item \texttt{Hasanvand/Double.lean} ($1{,}208$ lines), and
+  \item \texttt{AuditHasanvand.lean} ($88$ lines).
+\end{itemize}
+All five modules compile cleanly with \texttt{-DwarningAsError=true} and zero diagnostics. They contain no \texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_decide}, \texttt{set\_option}, or unsafe constructs. The audit file \texttt{AuditHasanvand.lean} unfolds \texttt{hasanvand\_conjecture\_4\_1} down to primitive \texttt{Fin n -> Fin n -> Prop}, reachability, component-count, and \texttt{List.Nodup} predicates, exporting:
+\begin{itemize}\raggedright
+  \item \texttt{audit\_hasanvand\_unfolded} (the full conjecture for every $C \in \mathbb{N}$),
+  \item \texttt{audit\_exact\_toughness\_Gk} and \texttt{audit\_exact\_edge\_drop\_Gk} (exact $\tau(G_k)$ and $\tau(G_k - e)$),
+  \item \texttt{audit\_minimally\_tough\_Hk} and \texttt{audit\_minimally\_tough\_Gk} (both families), and
+  \item \texttt{audit\_k2\_params} and \texttt{audit\_k3\_params} (kernel-decided, zero axioms).
+\end{itemize}
+The remaining $19$ theorems recorded in \texttt{axioms.txt} depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Both root modules (\texttt{Hasanvand.Double} and \texttt{AuditHasanvand}) pass fresh replay via \texttt{leanchecker -v --fresh}, and the exported environment passes the independent checker \texttt{nanoda\_bin} ($3{,}730$ declarations, zero errors). Linking these standalone \texttt{Fin n} predicates to Mathlib's \texttt{SimpleGraph} API is routine and lies outside the archive.
+
+\section*{Acknowledgements and Use of Automated Tools}
+
+Automated AI tools were used during the exploration, proof drafting, and independent checking of this work. All mathematical arguments, exact computations, and consistency checks were verified independently by the author, who takes full responsibility for the final content. This note also benefited from Python exact-arithmetic scripts included in the accompanying verification archive.
+
+\begin{thebibliography}{9}\raggedright
+
+\bibitem{ChengLiLiu2024}
+K.~Cheng, C.~Li, and F.~Liu,
+\emph{Constructions of minimally $t$-tough regular graphs},
+arXiv:2412.12659 (December 2024).
+
+\bibitem{Chvatal1973}
+V.~Chv\'atal,
+\emph{Tough graphs and Hamiltonian circuits},
+Discrete Math.\ \textbf{5} (1973), 215--228.
+
+\bibitem{Hasanvand2025}
+M.~Hasanvand,
+\emph{On the existence of minimally tough graphs having large minimum degrees},
+arXiv:2505.08131 (May 2025).
+
+\bibitem{KatonaVarga2018}
+G.~Y.~Katona and K.~Varga,
+\emph{Minimal toughness in special graph classes},
+Discrete Math.\ Theor.\ Comput.\ Sci.\ \textbf{25} (2023), no.~3, arXiv:1802.00055.
+
+\bibitem{LuoWu2026}
+L.~Luo and B.~Wu,
+\emph{Minimally $1$-tough graphs of minimum degree three},
+arXiv:2612.38255 (December 2026).
+
+\bibitem{ZhengSun2024}
+W.~Zheng and L.~Sun,
+\emph{Disproof of a conjecture on minimally $t$-tough graphs},
+Discrete Math.\ \textbf{347} (2024), no.~7, 113982.
+
+\end{thebibliography}
+
+\end{document}

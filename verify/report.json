@@ -1,0 +1,255 @@
+{
+  "families": [
+    {
+      "degree": 6,
+      "degree_over_tau": "2.000000",
+      "edge_orbits": [
+        {
+          "components_after": 3,
+          "components_before": 2,
+          "deleted_cost": 7,
+          "edges_in_orbit": 30,
+          "exact_deleted_tau": "7/3",
+          "overlap": 1,
+          "witness_tau_upper": "7/3"
+        }
+      ],
+      "edges": 30,
+      "exhaustive_cut": [
+        6,
+        2
+      ],
+      "exhaustive_subsets": 1024,
+      "ground_N": 5,
+      "k": 2,
+      "name": "H_2",
+      "optimal_components": 2,
+      "optimal_profile": [
+        2,
+        3
+      ],
+      "order": 10,
+      "profiles_checked": 6,
+      "tau": "3"
+    },
+    {
+      "degree": 12,
+      "degree_over_tau": "3.000000",
+      "edge_orbits": [
+        {
+          "components_after": 4,
+          "components_before": 3,
+          "deleted_cost": 15,
+          "edges_in_orbit": 120,
+          "exact_deleted_tau": "15/4",
+          "overlap": 1,
+          "witness_tau_upper": "15/4"
+        }
+      ],
+      "edges": 120,
+      "exhaustive_cut": [
+        16,
+        4
+      ],
+      "exhaustive_subsets": 1048576,
+      "ground_N": 5,
+      "k": 2,
+      "name": "G_2",
+      "optimal_components": 4,
+      "optimal_profile": [
+        2,
+        2
+      ],
+      "order": 20,
+      "profiles_checked": 6,
+      "tau": "4"
+    },
+    {
+      "degree": 108,
+      "degree_over_tau": "2.117647",
+      "edge_orbits": [
+        {
+          "components_after": 4,
+          "components_before": 3,
+          "deleted_cost": 161,
+          "edges_in_orbit": 6930,
+          "overlap": 1,
+          "witness_tau_upper": "161/4"
+        },
+        {
+          "components_after": 4,
+          "components_before": 3,
+          "deleted_cost": 161,
+          "edges_in_orbit": 1980,
+          "overlap": 2,
+          "witness_tau_upper": "161/4"
+        }
+      ],
+      "edges": 8910,
+      "exhaustive_subsets": null,
+      "ground_N": 11,
+      "k": 3,
+      "name": "H_3",
+      "optimal_components": 3,
+      "optimal_profile": [
+        3,
+        3,
+        5
+      ],
+      "order": 165,
+      "profiles_checked": 25,
+      "tau": "51"
+    },
+    {
+      "degree": 216,
+      "degree_over_tau": "4.000000",
+      "edge_orbits": [
+        {
+          "components_after": 6,
+          "components_before": 5,
+          "deleted_cost": 323,
+          "edges_in_orbit": 27720,
+          "overlap": 1,
+          "witness_tau_upper": "323/6"
+        },
+        {
+          "components_after": 6,
+          "components_before": 5,
+          "deleted_cost": 323,
+          "edges_in_orbit": 7920,
+          "overlap": 2,
+          "witness_tau_upper": "323/6"
+        }
+      ],
+      "edges": 35640,
+      "exhaustive_subsets": null,
+      "ground_N": 11,
+      "k": 3,
+      "name": "G_3",
+      "optimal_components": 6,
+      "optimal_profile": [
+        3,
+        3,
+        3
+      ],
+      "order": 330,
+      "profiles_checked": 25,
+      "tau": "54"
+    },
+    {
+      "degree": 2510,
+      "degree_over_tau": "2.615946",
+      "edge_orbits": [
+        {
+          "components_after": 5,
+          "components_before": 4,
+          "deleted_cost": 3871,
+          "edges_in_orbit": 3527160,
+          "overlap": 1,
+          "witness_tau_upper": "3871/5"
+        },
+        {
+          "components_after": 5,
+          "components_before": 4,
+          "deleted_cost": 3871,
+          "edges_in_orbit": 1220940,
+          "overlap": 2,
+          "witness_tau_upper": "3871/5"
+        },
+        {
+          "components_after": 5,
+          "components_before": 4,
+          "deleted_cost": 3871,
+          "edges_in_orbit": 116280,
+          "overlap": 3,
+          "witness_tau_upper": "3871/5"
+        }
+      ],
+      "edges": 4864380,
+      "exhaustive_subsets": null,
+      "ground_N": 19,
+      "k": 4,
+      "name": "H_4",
+      "optimal_components": 4,
+      "optimal_profile": [
+        4,
+        4,
+        4,
+        7
+      ],
+      "order": 3876,
+      "profiles_checked": 96,
+      "tau": "1919/2"
+    },
+    {
+      "degree": 5020,
+      "degree_over_tau": "5.185950",
+      "edge_orbits": [
+        {
+          "components_after": 8,
+          "components_before": 7,
+          "deleted_cost": 7743,
+          "edges_in_orbit": 14108640,
+          "overlap": 1,
+          "witness_tau_upper": "7743/8"
+        },
+        {
+          "components_after": 8,
+          "components_before": 7,
+          "deleted_cost": 7743,
+          "edges_in_orbit": 4883760,
+          "overlap": 2,
+          "witness_tau_upper": "7743/8"
+        },
+        {
+          "components_after": 8,
+          "components_before": 7,
+          "deleted_cost": 7743,
+          "edges_in_orbit": 465120,
+          "overlap": 3,
+          "witness_tau_upper": "7743/8"
+        }
+      ],
+      "edges": 19457520,
+      "exhaustive_subsets": null,
+      "ground_N": 19,
+      "k": 4,
+      "name": "G_4",
+      "optimal_components": 8,
+      "optimal_profile": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "order": 7752,
+      "profiles_checked": 96,
+      "tau": "968"
+    }
+  ],
+  "inequalities": {
+    "range": [
+      2,
+      100
+    ],
+    "status": "PASS"
+  },
+  "negative_controls": [
+    {
+      "degree": 3,
+      "minimally_tough": false,
+      "name": "K_{3,3}",
+      "order": 6,
+      "tau": "1",
+      "tau_minus_edge": "1"
+    },
+    {
+      "degree": 6,
+      "minimally_tough": false,
+      "name": "C_5[I_3]",
+      "order": 15,
+      "tau": "3/2",
+      "tau_minus_edge": "3/2"
+    }
+  ]
+}

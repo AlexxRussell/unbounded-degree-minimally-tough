@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "title": "Unbounded Minimum Degree in Regular 2-Solid Minimally Tough Graphs",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-30",
+    "description": "Constructive proof of Hasanvand's Conjecture 4.1 (arXiv:2505.08131): the intersection graph H_k = complement(KG(k(k+1)-1, k)) and its 2-solid doubling G_k = H_k[I_2] are regular, vertex-transitive, minimally tough graphs with unbounded ratio delta/tau (> k/2 and > k, respectively), verified in pure-Std stock Lean v4.37.1 (module mode) and exact Python arithmetic.",
+    "creators": [
+      {
+        "name": "Russell, Alexander J. D.",
+        "orcid": "0009-0005-1759-4460"
+      }
+    ],
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "version": "1.0.0",
+    "language": "eng",
+    "keywords": [
+      "toughness",
+      "minimally tough graphs",
+      "Kneser graph",
+      "minimum degree",
+      "2-solid graphs"
+    ],
+    "notes": "Dual license: CC-BY-4.0 for the manuscript and explanatory text; MIT for original verification code and companion data.",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/AlexxRussell/unbounded-degree-minimally-tough/releases/tag/v1.0.0",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ]
+  }
+}

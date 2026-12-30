@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use or refer to this paper or verification package, please cite it as below."
+type: article
+title: "Unbounded Minimum Degree in Regular 2-Solid Minimally Tough Graphs"
+authors:
+  - family-names: Russell
+    given-names: Alexander J. D.
+    orcid: "https://orcid.org/0009-0005-1759-4460"
+version: "1.0.0"
+date-released: "2026-12-30"
+repository-code: "https://github.com/AlexxRussell/unbounded-degree-minimally-tough"
+license: "CC-BY-4.0"

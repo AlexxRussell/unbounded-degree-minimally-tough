@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "finished": "2026-12-30T19:38:32Z",
+  "lean": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "theorems": ["Hasanvand.hasanvand_conjecture_4_1", "Hasanvand.minimally_tough_Gk", "Hasanvand.exact_edge_drop_Gk", "Hasanvand.minimally_tough_Hk"],
+  "axioms_allowed": ["propext", "Classical.choice", "Quot.sound"],
+  "flags": "-t0 -j2 -DwarningAsError=true",
+  "leanchecker_fresh_seconds": {
+    "Hasanvand.Double": 43,
+    "AuditHasanvand": 43
+  },
+  "sha256": {
+    "Hasanvand/Defs.lean": "e3bfa55d4dd696c7db9fbb493465763dd9eb3e84631212e7090206c78949014f",
+    "Hasanvand/Binom.lean": "210d1b0a6d3c83a54fa11e5bf419b5ad39d08aa9e32b348aae90d91dbbd27895",
+    "Hasanvand/Base.lean": "40ddcc7847b932a13af4b0ed65eebf3b85bf09fad7f3966d914a02eab76d5780",
+    "Hasanvand/Double.lean": "79d224877c6cb9ee7ae84a8161769da98cee622cc5a7c5daf105595dd4326198",
+    "AuditHasanvand.lean": "3ab3a7f592b5253bc2cc82e71176eb54e9a51e61a935f070066ba723e10584b1",
+    "build.sh": "1f1674e69f5749c4575de6113e8ef1c3d1aa055c7708dce0e857369e58508d94",
+    "crosscheck.sh": "075d64587e51ab42a65153cbf419427f79f4a8c356f091a370f0d1e98e811a50",
+    ".build/Hasanvand/Defs.olean": "983c426c21c826873b75d7804ac47d91aeecf13ad7eeaeda90b16426e4a74095",
+    ".build/Hasanvand/Binom.olean": "6da4f6744eb12566ed3c990ee98ec944831dab22ce94ade448b0de3c8717c670",
+    ".build/Hasanvand/Base.olean": "3d4ec7b584ac8766cad7c15dab3723a2ed434c53a8efa681f4db49c643f9fc40",
+    ".build/Hasanvand/Double.olean": "2bb008802f2f74ed66f901e297b8d7409b198a36593968179aadefde8f30819c",
+    ".build/AuditHasanvand.olean": "1984d97822d86d2515fba7d84c70f6fd0d27d8e8db834fbbb6e3965cc5d8bcca",
+    "axioms.txt": "d0b7a7500468759d94e0cd9dcf7e71f10a099d0701e4a3a7a506dc2fd41fc453"
+  }
+}
