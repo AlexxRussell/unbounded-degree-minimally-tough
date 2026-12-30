@@ -30,6 +30,8 @@
         "resource_type": "software",
         "scheme": "url"
       }
-    ]
+    ],
+    "doi": "10.5281/zenodo.25807472",
+    "conceptdoi": "10.5281/zenodo.25807471"
   }
 }

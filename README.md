@@ -3,7 +3,7 @@
 **Author:** Alexander J. D. Russell ([ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460))  
 **Date:** 30 December 2026  
 **GitHub Release:** [v1.0.0](https://github.com/AlexxRussell/unbounded-degree-minimally-tough/releases/tag/v1.0.0)  
-**Zenodo DOI:** `PENDING` (to be stamped upon Zenodo publication)
+**Zenodo DOI:** [`10.5281/zenodo.25807472`](https://doi.org/10.5281/zenodo.25807472)
 
 ## Summary
 
